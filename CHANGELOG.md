@@ -7,6 +7,12 @@
 
 ## [未发布]
 
+### 新增
+
+- 通过蓝牙标准「设备信息」服务的 Firmware Revision 特征（0x2A26）上报固件版本，
+  当前为 `0.2.0`（`main/izuki_proto.h` 的 `IZUKI_FW_VERSION`，每次改固件都要升级）。
+  需要 ESP-IDF 5.4.1+（5.4.0 没有该配置项，特征不会注册）。
+
 ### 计划中
 
 - 多指触摸：扩展 HID 报告并在协议中加入 pointer id。

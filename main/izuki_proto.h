@@ -13,6 +13,11 @@
 
 #define IZUKI_PROTOCOL_VERSION 2
 
+/* Firmware version, exposed as the standard Device Information "Firmware
+ * Revision" characteristic (0x2A26) and shown by the app. Bump it with every
+ * firmware change: x.y.Z fixes, x.Y.0 features, X.0.0 incompatible changes. */
+#define IZUKI_FW_VERSION "0.2.0"
+
 /* App -> dongle (Control characteristic) */
 #define CMD_HANDSHAKE        0x01
 #define CMD_SET_RESOLUTION   0x02

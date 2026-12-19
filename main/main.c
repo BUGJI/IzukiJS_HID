@@ -18,12 +18,24 @@
 #include "host/ble_hs.h"
 #include "host/ble_store.h"
 #include "services/gap/ble_svc_gap.h"
+#include "services/dis/ble_svc_dis.h"
 #include "store/config/ble_store_config.h"
 
 #include "esp_hidd.h"
 
 #include "izuki_ble.h"
 #include "izuki_input.h"
+#include "izuki_proto.h"
+
+#include "sdkconfig.h"
+
+/* Version reporting needs the standard DIS Firmware Revision characteristic.
+ * ESP-IDF 5.4.0 has no Kconfig switch for it (added in 5.4.1): there the
+ * setter silently succeeds but the characteristic is never registered. */
+#if !defined(CONFIG_BT_NIMBLE_SVC_DIS_FIRMWARE_REVISION) || \
+    !CONFIG_BT_NIMBLE_SVC_DIS_FIRMWARE_REVISION
+#error "Firmware version reporting requires ESP-IDF >= 5.4.1 (CONFIG_BT_NIMBLE_SVC_DIS_FIRMWARE_REVISION)"
+#endif
 
 /* Provided by NimBLE's store/config; not declared in its header. */
 void ble_store_config_init(void);
@@ -263,6 +275,9 @@ void app_main(void)
     /* HID device profile (digitizer + keyboard). */
     ESP_ERROR_CHECK(esp_hidd_dev_init(&izuki_hid_config, ESP_HID_TRANSPORT_BLE,
                                       hid_event_cb, &s_hid_dev));
+    /* esp_hidd registers the Device Information service; add our version. */
+    ble_svc_dis_firmware_revision_set(IZUKI_FW_VERSION);
+    ESP_LOGI(TAG, "firmware version: %s", IZUKI_FW_VERSION);
 
     /* Custom control/event GATT service must be added before host start. */
     ble_svc_gap_device_name_set(s_device_name);

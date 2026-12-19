@@ -20,7 +20,7 @@ BLE-HID 固件（虚拟触摸屏 + 键盘）。手机连接后，App 通过自�
 | --- | --- |
 | 芯片 | ESP32-C3（内置 BLE 5.0） |
 | Flash | 4 MB |
-| SDK | ESP-IDF v5.x（NimBLE + esp_hid） |
+| SDK | ESP-IDF v5.4.1+（NimBLE + esp_hid） |
 
 ## 快速开始
 
